@@ -21,8 +21,6 @@ services:
       - ./docker/php/php.ini:/usr/local/etc/php/php.ini
     env_file: .env
     restart: always
-    depends_on:
-      - redis
     networks:
       - sobha_realty
 
