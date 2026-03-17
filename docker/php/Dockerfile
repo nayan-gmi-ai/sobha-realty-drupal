@@ -6,13 +6,14 @@ RUN apt-get update && apt-get install -y \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     libpng-dev \
+    libwebp-dev \
     libzip-dev \
     libonig-dev \
     zip \
     unzip \
     git \
     mariadb-client \ 
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j$(nproc) gd pdo_mysql mysqli \
     && docker-php-ext-install zip mbstring bcmath opcache
 
